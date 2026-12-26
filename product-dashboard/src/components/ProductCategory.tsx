@@ -1,3 +1,3 @@
-export default function ProductCategory({ categoryId }: { categoryId: string }) {
-  return <span>Category: {categoryId}</span>;
+export default function ProductCategory({ category }: { category: string }) {
+  return <span>Category: {category}</span>;
 }
