@@ -1,0 +1,4 @@
+import RenderInfo from "@/components/RenderInfo";
+import { getApiErrorMessage, getProducts } from "@/lib/products-api";
+export const revalidate = 60;
+export default async function SsgPage() { let names: string[] = []; let error = ""; try { names = (await getProducts()).map((product) => product.name); } catch (reason) { error = getApiErrorMessage(reason); } return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10"><h1 className="mb-5 text-3xl font-bold text-zinc-950 dark:text-white">Static site generation</h1><RenderInfo mode="SSG · cached and revalidated every 60 seconds" renderedAt={new Date().toLocaleString()} />{error ? <p className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800" role="alert">{error}</p> : names.length ? <ul className="list-inside list-disc space-y-2">{names.map((name, index) => <li key={`${name}-${index}`}>{name}</li>)}</ul> : <p>No products found.</p>}</main>; }
