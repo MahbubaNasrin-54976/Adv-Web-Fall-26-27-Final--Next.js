@@ -1,9 +1,0 @@
-.card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--border); border-radius: 0.75rem; background: var(--surface); box-shadow: 0 2px 8px rgb(23 33 52 / 8%); }
-.inactive { opacity: 0.65; }
-.header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.title { margin: 0; color: var(--foreground); font-size: 1.125rem; font-weight: 700; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: auto; }
-.link, .button, .deleteButton { border: 0; border-radius: 0.4rem; padding: 0.5rem 0.75rem; cursor: pointer; font: inherit; }
-.link { color: white; background: var(--brand); text-decoration: none; }
-.button { color: var(--foreground); background: var(--border); }
-.deleteButton { color: white; background: #b42318; }
