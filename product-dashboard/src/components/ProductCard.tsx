@@ -1,5 +1,7 @@
 import Link from "next/link";
-import ProductCategoryId from "./ProductCategoryId";
+import type { Product } from "../types/product";
+import styles from "./ProductCard.module.css";
+import ProductCategory from "./ProductCategory";
 import ProductPrice from "./ProductPrice";
 import ProductStatus from "./ProductStatus";
 import ProductStock from "./ProductStock";
@@ -7,9 +9,9 @@ import ProductStock from "./ProductStock";
 export default function ProductCard({product}:{product:Product;})
 {
     return(
-        <articlecassName={styles.card}>
+        <article className={styles.card}>
           <h2>{product.name}</h2>
-          <ProductCategoryId categoryId={product.categoryId}></ProductCategoryId>
+          <ProductCategory categoryId={product.categoryId}></ProductCategory>
           <ProductPrice price={product.price}></ProductPrice>
           <ProductStock stock={product.stock}></ProductStock>
           <ProductStatus isActive={product.isActive}></ProductStatus>
@@ -18,6 +20,7 @@ export default function ProductCard({product}:{product:Product;})
             <Link href={`/products/${product.id}`}>View Details</Link>
        </article>
          </p>
+        </article>
     
     )
 }
