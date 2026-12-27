@@ -12,6 +12,11 @@
   --space-5: 1.25rem;
 }
 
+html {
+  background: var(--background);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
 @theme inline {
   --color-brand: var(--brand);
   --color-background: var(--background);
@@ -28,6 +33,7 @@ body {
 }
 
 .dark {
+  background-color: var(--background);
   color-scheme: dark;
   --background: #101827;
   --foreground: #e5e7eb;
